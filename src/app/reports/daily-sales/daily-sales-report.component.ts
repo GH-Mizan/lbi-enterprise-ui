@@ -71,8 +71,12 @@ export class DailySalesReportComponent extends PagedListingComponentBase<DailySa
                     this.data = result;
                     this.primengTableHelper.records = result.details;
                     this.primengTableHelper.totalRecordsCount = result.details.length;
-                    this.cd.detectChanges();
+                } else {
+                    this.data = {} as DailySalesReportDto;
+                    this.primengTableHelper.records = [];
+                    this.primengTableHelper.totalRecordsCount = 0;
                 }
+                this.cd.detectChanges();
             });
     }
 

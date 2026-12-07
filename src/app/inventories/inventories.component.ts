@@ -9,6 +9,7 @@ import { finalize } from "rxjs/operators";
 import { ProductTransferComponent } from './product-transfer/product-transfer.component';
 import { ProductTransferHistoriesComponent } from './transfer-histories/product-transfer-history.component';
 import { MakeInventoryDamadgeComponent } from './make-damadge/damadge-inventory.component';
+import { MergeInventoryProductComponent } from './merge-product/merge-product.component';
 
 @Component({
   selector: 'app-inventories',
@@ -80,6 +81,10 @@ export class InventoriesComponent extends PagedListingComponentBase<InventoryOut
     this.showDamadgeInventoryDialog(isEdit);
   }
 
+  openMergeProdutModal() {
+    this.showMergeProductDialog();
+  }
+
   openTransferHistory() {
     this.showProductTransferHistoryDialog();
   }
@@ -126,6 +131,20 @@ export class InventoriesComponent extends PagedListingComponentBase<InventoryOut
       }
     );
     damadgeInventoryDialog.content.onSave.subscribe(() => {
+      this.refresh();
+    })
+  }
+
+
+  private showMergeProductDialog(): void {
+    let mergeProductDialog: BsModalRef;
+    mergeProductDialog = this._modalService.show(
+      MergeInventoryProductComponent,
+      {
+        class: "modal-md"
+      }
+    );
+    mergeProductDialog.content.onSave.subscribe(() => {
       this.refresh();
     })
   }
