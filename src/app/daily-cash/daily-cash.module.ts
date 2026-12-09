@@ -9,7 +9,7 @@ import { VoucherEntryComponent } from './voucher-entry/voucher-entry.component';
 import { DailyCashReconciliationComponent } from './reconciliation/daily-cash-reconciliation.component';
 import { DailyCashViewComponent } from './daily-cash-view/daily-cash-view.component';
 import { DailyCashCreateComponent } from './daily-cash-create/daily-cash-create.component';
-
+import { ManualCashEntryComponent } from './manual-cash-entry/manual-cash-entry.component';
 @NgModule({
   declarations: [
     DailyCashComponent,
@@ -17,7 +17,8 @@ import { DailyCashCreateComponent } from './daily-cash-create/daily-cash-create.
     VoucherEntryComponent,
     DailyCashReconciliationComponent,
     DailyCashViewComponent,
-    DailyCashCreateComponent
+    DailyCashCreateComponent,
+    ManualCashEntryComponent
   ],
   imports: [
     SharedModule,

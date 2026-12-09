@@ -45,11 +45,10 @@
                   <th> Date </th>
                   <th class="text-center"> Total Income </th>
                   <th class="text-center"> Total Expense </th>
-                  <th class="text-center"> Total Advance </th>
-                  <th class="text-center"> Total Day End Cash </th>
-                  <th class="text-center"> Paper Balance </th>
-                  <th class="text-center"> Actual Balance </th>
-                  <th class="text-center">Difference</th>
+                  <th class="text-center"> Previous Cash </th>
+                  <th class="text-center"> Available Cash </th>
+                  <th class="text-center"> IncomeGrandTotal </th>
+                  <th class="text-center"> ExpenseGrandTotal </th>
                   <th>Remarks</th>
                   <th style="width: 120px; min-width: 120px" class="text-center">
                     {{ "Actions" }}
@@ -69,28 +68,28 @@
                     <span>{{record.totalExpense}}</span>
                   </td>
                   <td class="text-center">
-                    <span> {{record.totalAdvance}} </span>
+                    <span> {{record.previousCash}} </span>
                   </td>
                    <td class="text-center">
-                    <span>{{ record.totalDayEndCash }}</span>
+                    <span>{{ record.cashAvailable }}</span>
                   </td>
                   <td class="text-center">
-                    <span>{{ record.paperBalance }}</span>
+                    <span>{{ record.incomeGrandTotal }}</span>
                   </td>
                    <td class="text-center">
-                    <span>{{ record.actualBalance }}</span>
-                  </td>
-                  <td class="text-center">
-                    <span>{{ record.difference }}</span>
+                    <span>{{ record.expenseGrandTotal }}</span>
                   </td>
                    <td>
                     <span>{{ record.remarks }}</span>
                   </td>
                   <td class="text-center">
-                    <button type="button" class="btn btn-sm bg-success" (click)="view(record.id)">
+                    <button type="button" class="btn btn-sm bg-success" (click)="view(record.id)" *ngIf="ri!==0">
                       <i class="fas fa-eye"></i>
                     </button>
-                    <button type="button" class="btn btn-sm bg-danger mx-2" (click)="delete(record)" *ngIf="ri===0">
+                    <button type="button" class="btn btn-sm bg-primary" (click)="edit(record.id)" *ngIf="ri===0">
+                      <i class="fas fa-pencil"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm bg-danger mx-1" (click)="delete(record)" *ngIf="ri===0">
                       <i class="fas fa-trash"></i>
                     </button>
                   </td>

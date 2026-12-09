@@ -3,7 +3,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { Table } from 'primeng/table';
 import { Paginator } from "primeng/paginator";
 import { PagedListingComponentBase } from '@shared/paged-listing-component-base';
-import { DailyCashOutputDto, DailyCashServiceProxy } from '@shared/service-proxies/service-proxies';
+import { ManualDailyCashDto, ManualDailyCashServiceProxy } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent } from "primeng/api";
 import { finalize } from "rxjs/operators";
 import moment from 'moment';
@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
   templateUrl: './daily-cash.component.html',
   animations: [appModuleAnimation()],
 })
-export class DailyCashComponent extends PagedListingComponentBase<DailyCashOutputDto> {
+export class DailyCashComponent extends PagedListingComponentBase<ManualDailyCashDto> {
   @ViewChild('dataTable', { static: true }) dataTable: Table;
   @ViewChild('paginator', { static: true }) paginator: Paginator;
 
@@ -25,7 +25,7 @@ export class DailyCashComponent extends PagedListingComponentBase<DailyCashOutpu
 
   constructor(
     injector: Injector,
-    private readonly _dailyCashService: DailyCashServiceProxy,
+    private readonly _dailyCashService: ManualDailyCashServiceProxy,
     private readonly _router: Router,
     cd: ChangeDetectorRef
   ) {
@@ -74,7 +74,7 @@ export class DailyCashComponent extends PagedListingComponentBase<DailyCashOutpu
     this._router.navigateByUrl(`app/daily-cash/edit/${id}`);
   }
 
-  delete(item: DailyCashOutputDto): void {
+  delete(item: ManualDailyCashDto): void {
     abp.message.confirm(`This daily cash will be deleted`,
       'Are you sure?',
       (result: boolean) => {

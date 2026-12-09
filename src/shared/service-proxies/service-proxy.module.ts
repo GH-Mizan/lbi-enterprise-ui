@@ -31,6 +31,7 @@ import * as ApiServiceProxies from './service-proxies';
         ApiServiceProxies.SalaryServiceProxy,
         ApiServiceProxies.AccountHeadServiceProxy,
         ApiServiceProxies.AdditionalPartiesServiceProxy,
+        ApiServiceProxies.ManualDailyCashServiceProxy,
         { provide: HTTP_INTERCEPTORS, useClass: AbpHttpInterceptor, multi: true },
     ],
 })

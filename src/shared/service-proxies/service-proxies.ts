@@ -3845,6 +3845,368 @@ export class LbiSettingsServiceProxy {
 }
 
 @Injectable()
+export class ManualDailyCashServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ?? "";
+    }
+
+    /**
+     * @param startDate (optional) 
+     * @param endDate (optional) 
+     * @param searchText (optional) 
+     * @param skip (optional) 
+     * @param take (optional) 
+     * @return OK
+     */
+    getPaginatedDailyCash(startDate: moment.Moment | undefined, endDate: moment.Moment | undefined, searchText: string | undefined, skip: number | undefined, take: number | undefined): Observable<ManualDailyCashDtoPagedResultDto> {
+        let url_ = this.baseUrl + "/api/services/app/ManualDailyCash/GetPaginatedDailyCash?";
+        if (startDate === null)
+            throw new Error("The parameter 'startDate' cannot be null.");
+        else if (startDate !== undefined)
+            url_ += "StartDate=" + encodeURIComponent(startDate ? "" + startDate.toISOString() : "") + "&";
+        if (endDate === null)
+            throw new Error("The parameter 'endDate' cannot be null.");
+        else if (endDate !== undefined)
+            url_ += "EndDate=" + encodeURIComponent(endDate ? "" + endDate.toISOString() : "") + "&";
+        if (searchText === null)
+            throw new Error("The parameter 'searchText' cannot be null.");
+        else if (searchText !== undefined)
+            url_ += "SearchText=" + encodeURIComponent("" + searchText) + "&";
+        if (skip === null)
+            throw new Error("The parameter 'skip' cannot be null.");
+        else if (skip !== undefined)
+            url_ += "Skip=" + encodeURIComponent("" + skip) + "&";
+        if (take === null)
+            throw new Error("The parameter 'take' cannot be null.");
+        else if (take !== undefined)
+            url_ += "Take=" + encodeURIComponent("" + take) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPaginatedDailyCash(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPaginatedDailyCash(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ManualDailyCashDtoPagedResultDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ManualDailyCashDtoPagedResultDto>;
+        }));
+    }
+
+    protected processGetPaginatedDailyCash(response: HttpResponseBase): Observable<ManualDailyCashDtoPagedResultDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ManualDailyCashDtoPagedResultDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    get(id: number | undefined): Observable<ManualDailyCashEntryDto> {
+        let url_ = this.baseUrl + "/api/services/app/ManualDailyCash/Get?";
+        if (id === null)
+            throw new Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGet(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGet(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ManualDailyCashEntryDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ManualDailyCashEntryDto>;
+        }));
+    }
+
+    protected processGet(response: HttpResponseBase): Observable<ManualDailyCashEntryDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ManualDailyCashEntryDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param date (optional) 
+     * @return OK
+     */
+    checkByDate(date: moment.Moment | undefined): Observable<boolean> {
+        let url_ = this.baseUrl + "/api/services/app/ManualDailyCash/CheckByDate?";
+        if (date === null)
+            throw new Error("The parameter 'date' cannot be null.");
+        else if (date !== undefined)
+            url_ += "date=" + encodeURIComponent(date ? "" + date.toISOString() : "") + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCheckByDate(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCheckByDate(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<boolean>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<boolean>;
+        }));
+    }
+
+    protected processCheckByDate(response: HttpResponseBase): Observable<boolean> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : <any>null;
+    
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
+    getLastEntryDate(): Observable<moment.Moment | null> {
+        let url_ = this.baseUrl + "/api/services/app/ManualDailyCash/GetLastEntryDate";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetLastEntryDate(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetLastEntryDate(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<moment.Moment | null>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<moment.Moment | null>;
+        }));
+    }
+
+    protected processGetLastEntryDate(response: HttpResponseBase): Observable<moment.Moment | null> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? moment(resultData200.toString()) : <any>null;
+    
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    createOrUpdateDailyCash(body: ManualDailyCashEntryDto | undefined): Observable<number> {
+        let url_ = this.baseUrl + "/api/services/app/ManualDailyCash/CreateOrUpdateDailyCash";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCreateOrUpdateDailyCash(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCreateOrUpdateDailyCash(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<number>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<number>;
+        }));
+    }
+
+    protected processCreateOrUpdateDailyCash(response: HttpResponseBase): Observable<number> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : <any>null;
+    
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    dailyCashRemove(id: number | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/ManualDailyCash/DailyCashRemove?";
+        if (id === null)
+            throw new Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processDailyCashRemove(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processDailyCashRemove(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processDailyCashRemove(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+}
+
+@Injectable()
 export class ProductServiceProxy {
     private http: HttpClient;
     private baseUrl: string;
@@ -14589,6 +14951,353 @@ export class LbiSettingsUpdateDto implements ILbiSettingsUpdateDto {
 export interface ILbiSettingsUpdateDto {
     key: InitialSetupKey;
     value: string | undefined;
+}
+
+export class ManualDailyCashDto implements IManualDailyCashDto {
+    id: number | undefined;
+    date: moment.Moment;
+    totalIncome: number;
+    previousCash: number;
+    loan: number;
+    incomeGrandTotal: number;
+    totalExpense: number;
+    cashAvailable: number;
+    loanPaid: number;
+    bankDeposit: number;
+    cashDeposit: number;
+    balance: number;
+    remarks: string | undefined;
+
+    constructor(data?: IManualDailyCashDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.date = _data["date"] ? moment(_data["date"].toString()) : <any>undefined;
+            this.totalIncome = _data["totalIncome"];
+            this.previousCash = _data["previousCash"];
+            this.loan = _data["loan"];
+            this.incomeGrandTotal = _data["incomeGrandTotal"];
+            this.totalExpense = _data["totalExpense"];
+            this.cashAvailable = _data["cashAvailable"];
+            this.loanPaid = _data["loanPaid"];
+            this.bankDeposit = _data["bankDeposit"];
+            this.cashDeposit = _data["cashDeposit"];
+            this.balance = _data["balance"];
+            this.remarks = _data["remarks"];
+        }
+    }
+
+    static fromJS(data: any): ManualDailyCashDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ManualDailyCashDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["date"] = this.date ? this.date.toISOString() : <any>undefined;
+        data["totalIncome"] = this.totalIncome;
+        data["previousCash"] = this.previousCash;
+        data["loan"] = this.loan;
+        data["incomeGrandTotal"] = this.incomeGrandTotal;
+        data["totalExpense"] = this.totalExpense;
+        data["cashAvailable"] = this.cashAvailable;
+        data["loanPaid"] = this.loanPaid;
+        data["bankDeposit"] = this.bankDeposit;
+        data["cashDeposit"] = this.cashDeposit;
+        data["balance"] = this.balance;
+        data["remarks"] = this.remarks;
+        return data;
+    }
+
+    clone(): ManualDailyCashDto {
+        const json = this.toJSON();
+        let result = new ManualDailyCashDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IManualDailyCashDto {
+    id: number | undefined;
+    date: moment.Moment;
+    totalIncome: number;
+    previousCash: number;
+    loan: number;
+    incomeGrandTotal: number;
+    totalExpense: number;
+    cashAvailable: number;
+    loanPaid: number;
+    bankDeposit: number;
+    cashDeposit: number;
+    balance: number;
+    remarks: string | undefined;
+}
+
+export class ManualDailyCashDtoPagedResultDto implements IManualDailyCashDtoPagedResultDto {
+    items: ManualDailyCashDto[] | undefined;
+    totalCount: number;
+
+    constructor(data?: IManualDailyCashDtoPagedResultDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items.push(ManualDailyCashDto.fromJS(item));
+            }
+            this.totalCount = _data["totalCount"];
+        }
+    }
+
+    static fromJS(data: any): ManualDailyCashDtoPagedResultDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ManualDailyCashDtoPagedResultDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item.toJSON());
+        }
+        data["totalCount"] = this.totalCount;
+        return data;
+    }
+
+    clone(): ManualDailyCashDtoPagedResultDto {
+        const json = this.toJSON();
+        let result = new ManualDailyCashDtoPagedResultDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IManualDailyCashDtoPagedResultDto {
+    items: ManualDailyCashDto[] | undefined;
+    totalCount: number;
+}
+
+export class ManualDailyCashEntryDto implements IManualDailyCashEntryDto {
+    dailyCash: ManualDailyCashDto;
+    incomeDetails: ManualDailyCashIncomeDetailsDto[] | undefined;
+    expenseDetails: ManualDailyCashExpenseDetailsDto[] | undefined;
+
+    constructor(data?: IManualDailyCashEntryDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.dailyCash = _data["dailyCash"] ? ManualDailyCashDto.fromJS(_data["dailyCash"]) : <any>undefined;
+            if (Array.isArray(_data["incomeDetails"])) {
+                this.incomeDetails = [] as any;
+                for (let item of _data["incomeDetails"])
+                    this.incomeDetails.push(ManualDailyCashIncomeDetailsDto.fromJS(item));
+            }
+            if (Array.isArray(_data["expenseDetails"])) {
+                this.expenseDetails = [] as any;
+                for (let item of _data["expenseDetails"])
+                    this.expenseDetails.push(ManualDailyCashExpenseDetailsDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ManualDailyCashEntryDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ManualDailyCashEntryDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["dailyCash"] = this.dailyCash ? this.dailyCash.toJSON() : <any>undefined;
+        if (Array.isArray(this.incomeDetails)) {
+            data["incomeDetails"] = [];
+            for (let item of this.incomeDetails)
+                data["incomeDetails"].push(item.toJSON());
+        }
+        if (Array.isArray(this.expenseDetails)) {
+            data["expenseDetails"] = [];
+            for (let item of this.expenseDetails)
+                data["expenseDetails"].push(item.toJSON());
+        }
+        return data;
+    }
+
+    clone(): ManualDailyCashEntryDto {
+        const json = this.toJSON();
+        let result = new ManualDailyCashEntryDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IManualDailyCashEntryDto {
+    dailyCash: ManualDailyCashDto;
+    incomeDetails: ManualDailyCashIncomeDetailsDto[] | undefined;
+    expenseDetails: ManualDailyCashExpenseDetailsDto[] | undefined;
+}
+
+export class ManualDailyCashExpenseDetailsDto implements IManualDailyCashExpenseDetailsDto {
+    id: number | undefined;
+    manualDailyCashId: number | undefined;
+    expenseId: number;
+    type: string | undefined;
+    head: string | undefined;
+    amount: number;
+    uid: string;
+
+    constructor(data?: IManualDailyCashExpenseDetailsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.manualDailyCashId = _data["manualDailyCashId"];
+            this.expenseId = _data["expenseId"];
+            this.type = _data["type"];
+            this.head = _data["head"];
+            this.amount = _data["amount"];
+            this.uid = _data["uid"];
+        }
+    }
+
+    static fromJS(data: any): ManualDailyCashExpenseDetailsDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ManualDailyCashExpenseDetailsDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["manualDailyCashId"] = this.manualDailyCashId;
+        data["expenseId"] = this.expenseId;
+        data["type"] = this.type;
+        data["head"] = this.head;
+        data["amount"] = this.amount;
+        data["uid"] = this.uid;
+        return data;
+    }
+
+    clone(): ManualDailyCashExpenseDetailsDto {
+        const json = this.toJSON();
+        let result = new ManualDailyCashExpenseDetailsDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IManualDailyCashExpenseDetailsDto {
+    id: number | undefined;
+    manualDailyCashId: number | undefined;
+    expenseId: number;
+    type: string | undefined;
+    head: string | undefined;
+    amount: number;
+    uid: string;
+}
+
+export class ManualDailyCashIncomeDetailsDto implements IManualDailyCashIncomeDetailsDto {
+    id: number | undefined;
+    manualDailyCashId: number | undefined;
+    incomeId: number;
+    type: string | undefined;
+    head: string | undefined;
+    amount: number;
+    uid: string;
+
+    constructor(data?: IManualDailyCashIncomeDetailsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.manualDailyCashId = _data["manualDailyCashId"];
+            this.incomeId = _data["incomeId"];
+            this.type = _data["type"];
+            this.head = _data["head"];
+            this.amount = _data["amount"];
+            this.uid = _data["uid"];
+        }
+    }
+
+    static fromJS(data: any): ManualDailyCashIncomeDetailsDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ManualDailyCashIncomeDetailsDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["manualDailyCashId"] = this.manualDailyCashId;
+        data["incomeId"] = this.incomeId;
+        data["type"] = this.type;
+        data["head"] = this.head;
+        data["amount"] = this.amount;
+        data["uid"] = this.uid;
+        return data;
+    }
+
+    clone(): ManualDailyCashIncomeDetailsDto {
+        const json = this.toJSON();
+        let result = new ManualDailyCashIncomeDetailsDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IManualDailyCashIncomeDetailsDto {
+    id: number | undefined;
+    manualDailyCashId: number | undefined;
+    incomeId: number;
+    type: string | undefined;
+    head: string | undefined;
+    amount: number;
+    uid: string;
 }
 
 export class MarkAsDamadgedInput implements IMarkAsDamadgedInput {
