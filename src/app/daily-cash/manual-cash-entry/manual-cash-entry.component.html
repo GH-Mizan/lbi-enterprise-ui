@@ -215,8 +215,8 @@
                                                         <span>{{record.expenseHead}}</span>
                                                     </td>
                                                     <td class="text-right text-bold" style="width:120px">
-                                                        <span *ngIf="record.expenseHead != 'Loan Paid' && record.expenseHead != 'Bank Deposit' && record.expenseHead != 'Cash Deposit'">{{ record.expenseAmount | number: '1.2-2' }}/-</span>
-                                                        <span *ngIf="record.expenseHead == 'Loan Paid'"><input type="number"
+                                                        <span *ngIf="record.expenseHead != 'Loan Payment' && record.expenseHead != 'Bank Deposit' && record.expenseHead != 'Cash Deposit'">{{ record.expenseAmount | number: '1.2-2' }}/-</span>
+                                                        <span *ngIf="record.expenseHead == 'Loan Payment'"><input type="number"
                                                                 class="form-control text-right"
                                                                 [(ngModel)]="record.expenseAmount" name="loanPaid" selectOnFocus
                                                                 (wheel)="$event.preventDefault()"

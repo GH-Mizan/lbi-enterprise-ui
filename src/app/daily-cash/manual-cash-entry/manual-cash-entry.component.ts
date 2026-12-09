@@ -297,7 +297,7 @@ export class ManualCashEntryComponent implements OnInit {
     }
 
     updateBalance(amount: number) {
-        const balanceRow = this.summaryRecords.find(f => f.expenseHead == 'Balance');
+        const balanceRow = this.summaryRecords.find(f => f.expenseHead == 'Closing Balance');
         if (balanceRow) balanceRow.expenseAmount = amount;
     }
 
@@ -310,11 +310,11 @@ export class ManualCashEntryComponent implements OnInit {
         const summary = this.summary;
         this.summaryRecords = [];
         this.summaryRecords.push({ incomeHead: "Total Income", incomeAmount: summary.totalIncome, expenseHead: "Total Expense", expenseAmount: summary.totalExpense });
-        this.summaryRecords.push({ incomeHead: "Previous Cash", incomeAmount: summary.previousCash, expenseHead: "Cash Available", expenseAmount: summary?.cashAvailable });
-        this.summaryRecords.push({ incomeHead: "Loan", incomeAmount: summary.loan, expenseHead: "Loan Paid", expenseAmount: summary.loanPaid });
+        this.summaryRecords.push({ incomeHead: "Opening Balance", incomeAmount: summary.previousCash, expenseHead: "Cash Available", expenseAmount: summary?.cashAvailable });
+        this.summaryRecords.push({ incomeHead: "Loan", incomeAmount: summary.loan, expenseHead: "Loan Payment", expenseAmount: summary.loanPaid });
         this.summaryRecords.push({ incomeHead: "Grand Total", incomeAmount: summary.incomeGrandTotal, expenseHead: "Bank Deposit", expenseAmount: summary.bankDeposit });
         this.summaryRecords.push({ incomeHead: "", incomeAmount: undefined, expenseHead: "Cash Deposit", expenseAmount: summary.cashDeposit });
-        this.summaryRecords.push({ incomeHead: "", incomeAmount: undefined, expenseHead: "Balance", expenseAmount: summary.balance });
+        this.summaryRecords.push({ incomeHead: "", incomeAmount: undefined, expenseHead: "Closing Balance", expenseAmount: summary.balance });
         this.cd.detectChanges();
     }
 
