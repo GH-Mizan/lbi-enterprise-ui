@@ -261,7 +261,7 @@ export class VoucherEntryComponent extends PagedListingComponentBase<VoucherType
                 (this.employees = this.creators = await firstValueFrom(this._employeeService.getEmployees(undefined))),
                 (this.additionalParties = await firstValueFrom(this._partiesService.getAdditionalPartiesSelectlist())),
                 (this.suppliers = await firstValueFrom(this._supplierService.getSuppliersSelectList())),
-                (this.expenseHeads = await firstValueFrom(this._accountHeadService.getAccountHeadSelectList(AccountHeadType._2))),
+                (this.expenseHeads = await firstValueFrom(this._accountHeadService.getAccountHeadSelectList(AccountHeadType._2, undefined))),
                 this.onDateChange()
                 //this.prepareAtFirstDailyCash()
             ]

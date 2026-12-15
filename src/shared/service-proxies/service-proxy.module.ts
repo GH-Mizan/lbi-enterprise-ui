@@ -32,6 +32,7 @@ import * as ApiServiceProxies from './service-proxies';
         ApiServiceProxies.AccountHeadServiceProxy,
         ApiServiceProxies.AdditionalPartiesServiceProxy,
         ApiServiceProxies.ManualDailyCashServiceProxy,
+        ApiServiceProxies.LedgerServiceProxy,
         { provide: HTTP_INTERCEPTORS, useClass: AbpHttpInterceptor, multi: true },
     ],
 })

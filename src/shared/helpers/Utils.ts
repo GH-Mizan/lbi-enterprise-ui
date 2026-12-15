@@ -11,6 +11,13 @@ export class Utils {
         return val.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
 
+    static thousandsSeparatorWithNoDecimal(num: number, notHasDecimal?:boolean): string {
+        let val = num.toString();
+        if(!notHasDecimal)
+            val = num.toString();
+        return val.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
     static inWords(num: number) {
         const a = ['', 'one ', 'two ', 'three ', 'four ', 'five ', 'six ', 'seven ', 'eight ', 'nine ', 'ten ', 'eleven ', 'twelve ', 'thirteen ', 'fourteen ', 'fifteen ', 'sixteen ', 'seventeen ', 'eighteen ', 'nineteen '];
         const b = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];

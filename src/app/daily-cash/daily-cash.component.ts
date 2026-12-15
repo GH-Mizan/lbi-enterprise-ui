@@ -8,6 +8,9 @@ import { LazyLoadEvent } from "primeng/api";
 import { finalize } from "rxjs/operators";
 import moment from 'moment';
 import { Router } from '@angular/router';
+import { DailyCashReport } from '@shared/reports/daily-cash-report';
+import { NgxSpinnerService } from "ngx-spinner";
+
 
 @Component({
   selector: 'app-customers',
@@ -26,13 +29,13 @@ export class DailyCashComponent extends PagedListingComponentBase<ManualDailyCas
   constructor(
     injector: Injector,
     private readonly _dailyCashService: ManualDailyCashServiceProxy,
+    private readonly _dailyCashReport: DailyCashReport,
     private readonly _router: Router,
+    private spinner: NgxSpinnerService,
     cd: ChangeDetectorRef
   ) {
     super(injector, cd);
   }
-
-  
 
   list(event?: LazyLoadEvent): void {
     if (this.primengTableHelper.shouldResetPaging(event)) {
@@ -62,8 +65,6 @@ export class DailyCashComponent extends PagedListingComponentBase<ManualDailyCas
         this.primengTableHelper.hideLoadingIndicator();
         this.cd.detectChanges();
       });
-
-
   }
 
   create() {
@@ -86,6 +87,15 @@ export class DailyCashComponent extends PagedListingComponentBase<ManualDailyCas
         }
       }
     );
+  }
+
+  async generateReport(id: number) {
+    this.spinner.show();
+    this.showLoading();
+    await this._dailyCashReport.generateDailyCashReport(id);
+    this.spinner.hide();
+    
+    this.hideLoading();
   }
 
   view(id: number) {

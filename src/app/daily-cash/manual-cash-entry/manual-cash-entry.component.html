@@ -101,7 +101,8 @@
                         </div>
                     </div>
                     <div class="col-3">
-                        <button class="btn btn-primary w-100" (click)="addToExpenseList()" *ngIf="!id || editMode">Add</button>
+                        <button class="btn btn-primary w-100" (click)="addToExpenseList()"
+                            *ngIf="!id || editMode">Add</button>
                     </div>
                 </div>
             </div>
@@ -202,12 +203,14 @@
                                                         <span>{{record.incomeHead}}</span>
                                                     </td>
                                                     <td class="text-right text-bold" style="width:120px">
-                                                        <span *ngIf="record.incomeHead && record.incomeHead != 'Loan'">{{ record.incomeAmount | number:
+                                                        <span
+                                                            *ngIf="record.incomeHead && record.incomeHead != 'Loan'">{{
+                                                            record.incomeAmount | number:
                                                             '1.2-2' }}/-</span>
                                                         <span *ngIf="record.incomeHead == 'Loan'"><input type="number"
                                                                 class="form-control text-right"
-                                                                [(ngModel)]="record.incomeAmount" name="loan" selectOnFocus
-                                                                (wheel)="$event.preventDefault()"
+                                                                [(ngModel)]="record.incomeAmount" name="loan"
+                                                                selectOnFocus (wheel)="$event.preventDefault()"
                                                                 (ngModelChange)="onLoanChange(record)" />
                                                         </span>
                                                     </td>
@@ -215,23 +218,25 @@
                                                         <span>{{record.expenseHead}}</span>
                                                     </td>
                                                     <td class="text-right text-bold" style="width:120px">
-                                                        <span *ngIf="record.expenseHead != 'Loan Payment' && record.expenseHead != 'Bank Deposit' && record.expenseHead != 'Cash Deposit'">{{ record.expenseAmount | number: '1.2-2' }}/-</span>
-                                                        <span *ngIf="record.expenseHead == 'Loan Payment'"><input type="number"
-                                                                class="form-control text-right"
-                                                                [(ngModel)]="record.expenseAmount" name="loanPaid" selectOnFocus
-                                                                (wheel)="$event.preventDefault()"
+                                                        <span
+                                                            *ngIf="record.expenseHead != 'Loan Payment' && record.expenseHead != 'Bank Deposit' && record.expenseHead != 'Cash Deposit'">{{
+                                                            record.expenseAmount | number: '1.2-2' }}/-</span>
+                                                        <span *ngIf="record.expenseHead == 'Loan Payment'"><input
+                                                                type="number" class="form-control text-right"
+                                                                [(ngModel)]="record.expenseAmount" name="loanPaid"
+                                                                selectOnFocus (wheel)="$event.preventDefault()"
                                                                 (ngModelChange)="onLoanPaidChange(record)" />
                                                         </span>
-                                                        <span *ngIf="record.expenseHead == 'Bank Deposit'"><input type="number"
-                                                                class="form-control text-right"
-                                                                [(ngModel)]="record.expenseAmount" name="bankDeposit" selectOnFocus
-                                                                (wheel)="$event.preventDefault()"
+                                                        <span *ngIf="record.expenseHead == 'Bank Deposit'"><input
+                                                                type="number" class="form-control text-right"
+                                                                [(ngModel)]="record.expenseAmount" name="bankDeposit"
+                                                                selectOnFocus (wheel)="$event.preventDefault()"
                                                                 (ngModelChange)="onBnakDepositChange(record)" />
                                                         </span>
-                                                        <span *ngIf="record.expenseHead == 'Cash Deposit'"><input type="number"
-                                                                class="form-control text-right"
-                                                                [(ngModel)]="record.expenseAmount" name="cashDeposit" selectOnFocus
-                                                                (wheel)="$event.preventDefault()"
+                                                        <span *ngIf="record.expenseHead == 'Cash Deposit'"><input
+                                                                type="number" class="form-control text-right"
+                                                                [(ngModel)]="record.expenseAmount" name="cashDeposit"
+                                                                selectOnFocus (wheel)="$event.preventDefault()"
                                                                 (ngModelChange)="onCashDepositChange(record)" />
                                                         </span>
                                                     </td>
@@ -244,15 +249,22 @@
 
                             <div class="col-6">
                                 <div>
-                                    <textarea class="form-control" [(ngModel)]="summary.remarks" name="remarks" rows="7"> </textarea>
+                                    <textarea class="form-control" [(ngModel)]="summary.remarks" name="remarks"
+                                        rows="7"> </textarea>
                                 </div>
                                 <div class="text-center" style="margin-top: 25px;">
-                                    <button class="btn btn-lg btn-secondary" (click)="redirectToDailyCashGrid()">Close</button>
-                                    <button class="btn btn-lg btn-primary mx-1" *ngIf="!id || editMode" [disabled]="this.busy"
-                                        (click)="submit()">{{id? 'Update' : 'Save'}}</button>
+                                    <button class="btn btn-lg btn-secondary"
+                                        (click)="redirectToDailyCashGrid()">Close</button>
+                                    <button class="btn btn-lg btn-primary mx-1" *ngIf="!id || editMode"
+                                        [disabled]="this.busy" (click)="submit()">{{id? 'Update' : 'Save'}}</button>
                                 </div>
-
                             </div>
+                        </div>
+                        <div class="row" style="margin-top: 15px;">
+                            <input type="number" class="form-control text-right" [(ngModel)]="openningBalance"
+                                name="openningBalance" selectOnFocus (wheel)="$event.preventDefault()" />
+
+                            <button class="btn btn-lg btn-secondary" (click)="addOpenningBalance()">Add</button>
                         </div>
                     </div>
                 </div>

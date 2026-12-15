@@ -38,6 +38,9 @@ import { ImageModule } from 'primeng/image';
 import { SelectModule } from 'primeng/select';
 import { AutoFocusModule } from 'primeng/autofocus';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { DailyCashReport } from './reports/daily-cash-report';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { AccountLedgersReport } from './reports/account-ledgers-report';
 
 @NgModule({
     imports: [
@@ -69,7 +72,8 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
         ImageModule,
         SelectModule,
         AutoFocusModule,
-        ProgressSpinnerModule
+        ProgressSpinnerModule,
+        MultiSelectModule
     ],
     exports: [
         AbpPaginationControlsComponent,
@@ -96,14 +100,15 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
         ImageModule,
         SelectModule,
         AutoFocusModule,
-        ProgressSpinnerModule
+        ProgressSpinnerModule,
+        MultiSelectModule
     ],
 })
 export class SharedModule {
     static forRoot(): ModuleWithProviders<SharedModule> {
         return {
             ngModule: SharedModule,
-            providers: [AppSessionService, AppUrlService, AppAuthService, AppRouteGuard, LayoutStoreService, SalesReceiptReport, PurchaseReceiptReport],
+            providers: [AppSessionService, AppUrlService, AppAuthService, AppRouteGuard, LayoutStoreService, SalesReceiptReport, PurchaseReceiptReport, DailyCashReport, AccountLedgersReport],
         };
     }
 }

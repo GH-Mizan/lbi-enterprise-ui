@@ -25,8 +25,6 @@ export type DailyCashSummaryType = {
 }
 
 
-
-
 @Component({
     selector: 'app-manual-cash-entry',
     standalone: false,
@@ -85,12 +83,13 @@ export class ManualCashEntryComponent implements OnInit {
 
     summary: ManualDailyCashDto = {} as ManualDailyCashDto;
 
+    openningBalance: number = 0
+
 
     constructor(
         private readonly _activatedRoute: ActivatedRoute,
         private readonly _dailyCashService: ManualDailyCashServiceProxy,
         private readonly _employeeService: EmployeeServiceProxy,
-        private readonly _salesService: SalesServiceProxy,
         private readonly _accountHeadService: AccountHeadServiceProxy,
         private readonly _notifyService: NotifyService,
         private readonly _router: Router,
@@ -116,7 +115,7 @@ export class ManualCashEntryComponent implements OnInit {
         await Promise.all(
             [
                 (this.employees = await firstValueFrom(this._employeeService.getEmployees(undefined))),
-                (this.expenseHeads = await firstValueFrom(this._accountHeadService.getAccountHeadSelectList(AccountHeadType._2))),
+                (this.expenseHeads = await firstValueFrom(this._accountHeadService.getAccountHeadSelectList(AccountHeadType._2, undefined))),
                 this.loadData()
             ]
         ).then(() => {
@@ -384,6 +383,14 @@ export class ManualCashEntryComponent implements OnInit {
             this.cd.detectChanges();
             this._router.navigateByUrl('app/daily-cash');
         });
+    }
+
+    addOpenningBalance() {
+        this.summary.previousCash = this.openningBalance;
+        const balanceRow = this.summaryRecords.find(f => f.incomeHead == 'Opening Balance');
+        if (balanceRow) balanceRow.incomeAmount = this.summary.previousCash;
+        this.cd.detectChanges();
+        this.calculateTotalIncome();
     }
 
 }

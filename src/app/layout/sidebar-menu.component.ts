@@ -81,6 +81,10 @@ export class SidebarMenuComponent extends AppComponentBase implements OnInit {
                 new MenuItem('Additional Parties', '/app/additional-parties', 'fas fa-toilet-paper', 'Pages.SalaryAdvance', false),
             ]),
             new MenuItem('Account Head', '/app/account-heads', 'fas fa-toilet-paper', '', false),
+             new MenuItem('Accounts Ledger', '', 'far fa-file-alt', '', true, [
+                new MenuItem('Summary', '/app/accounts-ledger/summary', 'fas fa-toilet-paper', 'Pages.AccountsLedger', false),
+                new MenuItem('Details', '/app/accounts-ledger/details', 'fas fa-toilet-paper', 'Pages.AccountsLedger', false),                
+            ]),
             new MenuItem('Reports', '', 'far fa-file-alt', '', true, [
                 new MenuItem('Daily Purchase', '/app/reports/daily-purchase', 'fas fa-toilet-paper', 'Reports.DailyPurchase', false),
                 new MenuItem('Daily Sales', '/app/reports/daily-sales', 'fas fa-toilet-paper', 'Reports.DailySales', false),

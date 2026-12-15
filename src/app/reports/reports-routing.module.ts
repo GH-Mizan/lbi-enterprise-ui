@@ -21,7 +21,7 @@ const routes: Routes = [
   { path: 'customer-overall-dues', component: CustomerOverallDuesReportComponent },
   { path: 'monthly-sales-ranking', component: MonthlySalesRankingReportComponent },
   { path: 'monthly-sales-invoices', component: MonthlySalesInvoiceReportComponent },
-  { path: 'purchase-sale-diff', component: BuyAndSaleDifferenceComponent },
+  { path: 'purchase-sale-diff', component: BuyAndSaleDifferenceComponent }
 ];
 
 @NgModule({

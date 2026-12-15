@@ -375,14 +375,19 @@ export class AccountHeadServiceProxy {
 
     /**
      * @param type (optional) 
+     * @param parentId (optional) 
      * @return OK
      */
-    getAccountHeadSelectList(type: AccountHeadType | undefined): Observable<ComboboxItemDto[]> {
+    getAccountHeadSelectList(type: AccountHeadType | undefined, parentId: number | undefined): Observable<ComboboxItemDto[]> {
         let url_ = this.baseUrl + "/api/services/app/AccountHead/GetAccountHeadSelectList?";
         if (type === null)
             throw new Error("The parameter 'type' cannot be null.");
         else if (type !== undefined)
             url_ += "type=" + encodeURIComponent("" + type) + "&";
+        if (parentId === null)
+            throw new Error("The parameter 'parentId' cannot be null.");
+        else if (parentId !== undefined)
+            url_ += "parentId=" + encodeURIComponent("" + parentId) + "&";
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -3834,6 +3839,179 @@ export class LbiSettingsServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+}
+
+@Injectable()
+export class LedgerServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ?? "";
+    }
+
+    /**
+     * @param fromDate (optional) 
+     * @param toDate (optional) 
+     * @param accountType (optional) 
+     * @param headIds (optional) 
+     * @return OK
+     */
+    getAccountLedgers(fromDate: moment.Moment | undefined, toDate: moment.Moment | undefined, accountType: string | undefined, headIds: number[] | undefined): Observable<AccountLedgerOutputDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/Ledger/GetAccountLedgers?";
+        if (fromDate === null)
+            throw new Error("The parameter 'fromDate' cannot be null.");
+        else if (fromDate !== undefined)
+            url_ += "FromDate=" + encodeURIComponent(fromDate ? "" + fromDate.toISOString() : "") + "&";
+        if (toDate === null)
+            throw new Error("The parameter 'toDate' cannot be null.");
+        else if (toDate !== undefined)
+            url_ += "ToDate=" + encodeURIComponent(toDate ? "" + toDate.toISOString() : "") + "&";
+        if (accountType === null)
+            throw new Error("The parameter 'accountType' cannot be null.");
+        else if (accountType !== undefined)
+            url_ += "AccountType=" + encodeURIComponent("" + accountType) + "&";
+        if (headIds === null)
+            throw new Error("The parameter 'headIds' cannot be null.");
+        else if (headIds !== undefined)
+            headIds && headIds.forEach(item => { url_ += "HeadIds=" + encodeURIComponent("" + item) + "&"; });
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAccountLedgers(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAccountLedgers(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<AccountLedgerOutputDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<AccountLedgerOutputDto[]>;
+        }));
+    }
+
+    protected processGetAccountLedgers(response: HttpResponseBase): Observable<AccountLedgerOutputDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200.push(AccountLedgerOutputDto.fromJS(item));
+            }
+            else {
+                result200 = <any>null;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param fromDate (optional) 
+     * @param toDate (optional) 
+     * @param type (optional) 
+     * @param parentHeadId (optional) 
+     * @param childIds (optional) 
+     * @return OK
+     */
+    getAccountLedgersSummary(fromDate: moment.Moment | undefined, toDate: moment.Moment | undefined, type: string | undefined, parentHeadId: number | undefined, childIds: number[] | undefined): Observable<AccountLedgerSummaryOutputDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/Ledger/GetAccountLedgersSummary?";
+        if (fromDate === null)
+            throw new Error("The parameter 'fromDate' cannot be null.");
+        else if (fromDate !== undefined)
+            url_ += "FromDate=" + encodeURIComponent(fromDate ? "" + fromDate.toISOString() : "") + "&";
+        if (toDate === null)
+            throw new Error("The parameter 'toDate' cannot be null.");
+        else if (toDate !== undefined)
+            url_ += "ToDate=" + encodeURIComponent(toDate ? "" + toDate.toISOString() : "") + "&";
+        if (type === null)
+            throw new Error("The parameter 'type' cannot be null.");
+        else if (type !== undefined)
+            url_ += "Type=" + encodeURIComponent("" + type) + "&";
+        if (parentHeadId === null)
+            throw new Error("The parameter 'parentHeadId' cannot be null.");
+        else if (parentHeadId !== undefined)
+            url_ += "ParentHeadId=" + encodeURIComponent("" + parentHeadId) + "&";
+        if (childIds === null)
+            throw new Error("The parameter 'childIds' cannot be null.");
+        else if (childIds !== undefined)
+            childIds && childIds.forEach(item => { url_ += "ChildIds=" + encodeURIComponent("" + item) + "&"; });
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAccountLedgersSummary(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAccountLedgersSummary(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<AccountLedgerSummaryOutputDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<AccountLedgerSummaryOutputDto[]>;
+        }));
+    }
+
+    protected processGetAccountLedgersSummary(response: HttpResponseBase): Observable<AccountLedgerSummaryOutputDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200.push(AccountLedgerSummaryOutputDto.fromJS(item));
+            }
+            else {
+                result200 = <any>null;
+            }
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -10500,6 +10678,183 @@ export enum AccountHeadTypeNullable {
     _2 = 2,
 }
 
+export class AccountLedgerDetailsOutputDto implements IAccountLedgerDetailsOutputDto {
+    date: moment.Moment;
+    accountHeadId: number;
+    accountHead: string | undefined;
+    amount: number;
+    balance: number;
+
+    constructor(data?: IAccountLedgerDetailsOutputDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.date = _data["date"] ? moment(_data["date"].toString()) : <any>undefined;
+            this.accountHeadId = _data["accountHeadId"];
+            this.accountHead = _data["accountHead"];
+            this.amount = _data["amount"];
+            this.balance = _data["balance"];
+        }
+    }
+
+    static fromJS(data: any): AccountLedgerDetailsOutputDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new AccountLedgerDetailsOutputDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["date"] = this.date ? this.date.toISOString() : <any>undefined;
+        data["accountHeadId"] = this.accountHeadId;
+        data["accountHead"] = this.accountHead;
+        data["amount"] = this.amount;
+        data["balance"] = this.balance;
+        return data;
+    }
+
+    clone(): AccountLedgerDetailsOutputDto {
+        const json = this.toJSON();
+        let result = new AccountLedgerDetailsOutputDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IAccountLedgerDetailsOutputDto {
+    date: moment.Moment;
+    accountHeadId: number;
+    accountHead: string | undefined;
+    amount: number;
+    balance: number;
+}
+
+export class AccountLedgerOutputDto implements IAccountLedgerOutputDto {
+    accountHeadId: number;
+    accountHead: string | undefined;
+    details: AccountLedgerDetailsOutputDto[] | undefined;
+
+    constructor(data?: IAccountLedgerOutputDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.accountHeadId = _data["accountHeadId"];
+            this.accountHead = _data["accountHead"];
+            if (Array.isArray(_data["details"])) {
+                this.details = [] as any;
+                for (let item of _data["details"])
+                    this.details.push(AccountLedgerDetailsOutputDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): AccountLedgerOutputDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new AccountLedgerOutputDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["accountHeadId"] = this.accountHeadId;
+        data["accountHead"] = this.accountHead;
+        if (Array.isArray(this.details)) {
+            data["details"] = [];
+            for (let item of this.details)
+                data["details"].push(item.toJSON());
+        }
+        return data;
+    }
+
+    clone(): AccountLedgerOutputDto {
+        const json = this.toJSON();
+        let result = new AccountLedgerOutputDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IAccountLedgerOutputDto {
+    accountHeadId: number;
+    accountHead: string | undefined;
+    details: AccountLedgerDetailsOutputDto[] | undefined;
+}
+
+export class AccountLedgerSummaryOutputDto implements IAccountLedgerSummaryOutputDto {
+    parentId: ParentAccountHead;
+    parentHead: string | undefined;
+    headId: number | undefined;
+    accountHead: string | undefined;
+    amount: number;
+
+    constructor(data?: IAccountLedgerSummaryOutputDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.parentId = _data["parentId"];
+            this.parentHead = _data["parentHead"];
+            this.headId = _data["headId"];
+            this.accountHead = _data["accountHead"];
+            this.amount = _data["amount"];
+        }
+    }
+
+    static fromJS(data: any): AccountLedgerSummaryOutputDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new AccountLedgerSummaryOutputDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["parentId"] = this.parentId;
+        data["parentHead"] = this.parentHead;
+        data["headId"] = this.headId;
+        data["accountHead"] = this.accountHead;
+        data["amount"] = this.amount;
+        return data;
+    }
+
+    clone(): AccountLedgerSummaryOutputDto {
+        const json = this.toJSON();
+        let result = new AccountLedgerSummaryOutputDto();
+        result.init(json);
+        return result;
+    }
+}
+
+export interface IAccountLedgerSummaryOutputDto {
+    parentId: ParentAccountHead;
+    parentHead: string | undefined;
+    headId: number | undefined;
+    accountHead: string | undefined;
+    amount: number;
+}
+
 export class AdditionalPartyEntryDto implements IAdditionalPartyEntryDto {
     id: number | undefined;
     partyName: string | undefined;
@@ -15855,6 +16210,15 @@ export enum ParentAccountHead {
     _7 = 7,
     _8 = 8,
     _9 = 9,
+    _10 = 10,
+    _11 = 11,
+    _12 = 12,
+    _13 = 13,
+    _14 = 14,
+    _15 = 15,
+    _16 = 16,
+    _17 = 17,
+    _18 = 18,
 }
 
 export enum PaymentStatus {

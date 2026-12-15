@@ -51,8 +51,10 @@ import { AppComponent } from './app.component';
                     { path: 'salaries', loadChildren: () => import('./salaries/salaries.module').then(m => m.SalariesModule) },
                     { path: 'account-heads', loadChildren: () => import('./account-heads/account-heads.module').then(m => m.AccountHeadsModule) },
                     { path: 'additional-parties', loadChildren: () => import('./additional-parties/additional-parties.module').then(m => m.AdditionalPartiesModule) },
+                    { path: 'accounts-ledger', loadChildren: () => import('./accounts-ledger/accounts-ledger.module').then(m => m.AccountsLedgerModule) },
                 ],
             },
+            
             
             
             

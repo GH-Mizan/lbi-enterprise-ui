@@ -15,6 +15,7 @@
   </section>
   <section class="content px-2 pb-3">
     <div class="container-fluid">
+      <ngx-spinner type="ball-scale-multiple"></ngx-spinner>
       <div class="card table-wrapper">
         <div class="card-header">
           <div class="row">
@@ -50,7 +51,7 @@
                   <th class="text-center"> IncomeGrandTotal </th>
                   <th class="text-center"> ExpenseGrandTotal </th>
                   <th>Remarks</th>
-                  <th style="width: 120px; min-width: 120px" class="text-center">
+                  <th style="width: 180px; min-width: 120px" class="text-center">
                     {{ "Actions" }}
                   </th>
                 </tr>
@@ -89,7 +90,10 @@
                     <button type="button" class="btn btn-sm bg-primary" (click)="edit(record.id)" *ngIf="ri===0">
                       <i class="fas fa-pencil"></i>
                     </button>
-                    <button type="button" class="btn btn-sm bg-danger mx-1" (click)="delete(record)" *ngIf="ri===0">
+                    <button type="button" class="btn btn-sm bg-primary mx-1" (click)="generateReport(record.id)">
+                      <i class="fa fa-print"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm bg-danger" (click)="delete(record)" *ngIf="ri===0">
                       <i class="fas fa-trash"></i>
                     </button>
                   </td>

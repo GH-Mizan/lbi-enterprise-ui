@@ -25,7 +25,7 @@ import { BuyAndSaleDifferenceComponent } from './buy-sale-diff/buy-sale-differen
     DailyPurchaseReportComponent,
     MonthlySalesInvoiceReportComponent,
     MonthlyPurchaseReportComponent,
-    BuyAndSaleDifferenceComponent
+    BuyAndSaleDifferenceComponent,
   ],
   imports: [
     SharedModule,
